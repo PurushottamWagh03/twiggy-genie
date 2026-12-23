@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {requireUser} from '@/lib/auth';import {listOrders} from '@/lib/db/queries';import {statusOf} from '@/lib/core/lifecycle';import {errorResponse} from '@/lib/http';
+export async function GET(){try{const u=await requireUser(),orders=await listOrders(u.id);return NextResponse.json({orders:orders.map(o=>({...o,status:statusOf(o)}))});}catch(e){return errorResponse(e);}}

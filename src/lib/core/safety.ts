@@ -1,0 +1,3 @@
+import type {Dish,Profile} from './types.ts';
+export function violations(d:Dish,p:Profile):string[]{const v:string[]=[];if(p.diet==='veg'&&d.veg_type!=='veg')v.push('DIET_VEGETARIAN');if(p.diet==='jain'&&(d.veg_type!=='veg'||!d.jain_friendly))v.push('DIET_JAIN');if(p.diet==='eggetarian'&&d.veg_type==='nonveg')v.push('DIET_EGGETARIAN');const allergens=new Set((p.allergens??[]).map(x=>x.toLowerCase()));for(const a of d.allergens??[])if(allergens.has(a.toLowerCase()))v.push(`ALLERGEN_${a.toUpperCase()}`);return v;}
+export function assertSafe(d:Dish,p:Profile){const v=violations(d,p);if(v.length)throw Object.assign(new Error(`Dish violates profile restrictions: ${v.join(', ')}`),{code:'UNSAFE_DISH',details:v});}
